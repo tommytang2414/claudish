@@ -1,5 +1,9 @@
 # AI Handoff
 
+## 2026-12-02 dependency checkpoint
+
+Main baseline 82875d1. The dependency commit adds Bun overrides for proxy-addr 2.0.8 and shell-quote 1.8.4. Frozen install, CLI typecheck, both bundle builds and benign resolution behavior from the actual Express and React DevTools parents passed in isolation. Published builds and the existing global daily launcher remain pending adoption. Evidence: C:/Users/User/docs/security-remediation/20261202-critical.
+
 ## Current state
 
 - Branch / functional commit: `main` / `e3d69b5`.

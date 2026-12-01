@@ -30,6 +30,11 @@ Read `CLAUDE.md` and `AI_HANDOFF.md` before changing this fork. Follow `C:\Users
 
 ## Changelog
 
+### 2026-12-02 — Patch proxy-addr and shell-quote
+
+- Override proxy-addr 2.0.8 for Express and shell-quote 1.8.4 for React DevTools in Bun. Other dependency lock resolutions are preserved.
+- Frozen install, CLI typecheck, CLI and bridge builds, and benign transitive package checks passed. The existing installed launcher needs a separate approved adoption step.
+
 ### 2026-07-18 — v7.15 revival and Windows hardening
 
 - Synced the fork from its old v6 lineage to upstream Claudish v7.15.0 while preserving the previous tree on a pushed backup branch.

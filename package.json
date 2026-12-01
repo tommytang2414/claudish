@@ -41,6 +41,10 @@
     "jest-environment-node": "^30.2.0",
     "typescript": "^5.9.3"
   },
+  "overrides": {
+    "proxy-addr": "2.0.8",
+    "shell-quote": "1.8.4"
+  },
   "engines": {
     "node": ">=18.0.0",
     "bun": ">=1.0.0"
