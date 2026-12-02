@@ -1,31 +1,35 @@
 # AI Handoff
 
-## 2026-12-02 dependency checkpoint
-
-Main baseline 82875d1. The dependency commit adds Bun overrides for proxy-addr 2.0.8 and shell-quote 1.8.4. Frozen install, CLI typecheck, both bundle builds and benign resolution behavior from the actual Express and React DevTools parents passed in isolation. Published builds and the existing global daily launcher remain pending adoption. Evidence: C:/Users/User/docs/security-remediation/20261202-critical.
-
 ## Current state
 
-- Branch / functional commit: `main` / `e3d69b5`.
+- Branch / functional commit: `main` / `3b703ba`.
 - Last agent: Codex
-- Updated: 2026-07-18 HKT
+- Updated: 2026-12-03 HKT
 
-## Completed
+The existing Windows npm junction points to the active patched CLI. Express
+resolves proxy-addr 2.0.8 and React DevTools resolves shell-quote 1.8.4.
+The linked bundle SHA-256 is
+`0a75e1d850948c460489239034f9cc9bd4e62af946aa7fc72f57b0d522eda36a`.
+Offline launcher `--version` and `--help` passed. The 80 prior tests were
+reused. No bridge build, provider call or npm publication was performed.
+The verified original trees for rollback are under
+`C:/Users/User/AppData/Local/Temp/fix02-claudish-runtime-20261203/rollback-v4`.
+The cutover receipt and rollback instructions are in
+`C:/Users/User/docs/security-remediation/20261202-critical/claudish-runtime-cutover-v2.json`.
+
+## Prior baseline
 
 - Pushed pre-revival state to `backup/pre-revival-20260718` at `0823846`.
 - Merged upstream v7.15.0 into `main`, excluding upstream `.claude/settings.json` because it auto-enabled plugins.
 - Fixed Windows Claude/Bun launch paths, cross-platform builds, Anthropic SSE CRLF parsing, and 429 retry storms.
 - Installed the patched local v7.15.0 package globally; daily launchers default to `mm@MiniMax-M3`.
-- Documented that MiniMax M3 is catalogued at 1M context and that Claude Code, not Claudish, owns compaction.
 
 ## Verification
 
 - `bun run typecheck`: pass (active CLI).
 - `bun run build`: pass (CLI and macOS bridge bundles on Windows).
 - Targeted Anthropic/MiniMax/error tests: 80 pass, 0 fail.
-- `claudish --version`: 7.15.0.
 - Daily launcher multi-word prompt `Reply with exactly OK`: returned `OK`.
-- Full unfiltered `bun test`: terminated after more than three minutes with no output; use bounded groups.
 
 ## Decisions / constraints
 
@@ -37,4 +41,4 @@ Main baseline 82875d1. The dependency commit adds Bun overrides for proxy-addr 2
 
 ## Next handoff
 
-- No immediate action. Use the daily launcher normally; if a real 429 or context-limit error occurs, diagnose it from the provider log rather than the status percentage alone.
+- Preserve the rollback trees. SEC-03 has the scoped receipt for the two AVM cases. Normal daily use can resume.

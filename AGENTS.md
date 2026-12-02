@@ -7,7 +7,7 @@ Read `CLAUDE.md` and `AI_HANDOFF.md` before changing this fork. Follow `C:\Users
 - The daily launcher is `C:\Users\User\bin\claudish.ps1` (with a matching `.cmd`) and defaults to `mm@MiniMax-M3`.
 - Both launchers set `CLAUDE_PATH` to the native Claude Code executable at `C:\Users\User\AppData\Roaming\npm\node_modules\@anthropic-ai\claude-code\bin\claude.exe`. Keep the native executable ahead of `claude.cmd`; the `.cmd` shell path corrupts multi-word prompt arguments on Windows.
 - Bun must resolve through `C:\Users\User\bin\bun.ps1` / `bun.cmd` to `C:\Users\User\.bun\bin\bun.exe`. The old hanging binary is retained as `C:\Users\User\bin\bun.stale-20260329.exe` for recovery.
-- After changing runtime code, run `bun run build`, then `npm install -g .\packages\cli`. Confirm the installed and local `dist/index.js` hashes match.
+- The npm-global Claudish entry currently junctions to this checkout's `packages/cli`. Build the linked CLI and verify its bundle through the junction. A global npm reinstall can replace the junction.
 
 ## Verification
 
@@ -29,6 +29,11 @@ Read `CLAUDE.md` and `AI_HANDOFF.md` before changing this fork. Follow `C:\Users
 - Do not add `.claude/settings.json` from upstream without explicit approval; the upstream file enables multiple plugins and changes security posture.
 
 ## Changelog
+
+### 2026-12-03 — Adopt the dependency patch in the Windows launcher
+
+- Activated `3b703ba` in the linked checkout. Frozen Bun install with lifecycle scripts disabled and CLI-only build produced the active bundle. Verified Express resolves proxy-addr 2.0.8 and React DevTools resolves shell-quote 1.8.4.
+- Preserved the original launcher, bridge output and unrelated dependency files and CLI assets. Both offline launcher checks passed. The verified original dependency and CLI trees are retained for rollback. Evidence: `C:/Users/User/docs/security-remediation/20261202-critical/claudish-runtime-cutover-v2.json`.
 
 ### 2026-12-02 — Patch proxy-addr and shell-quote
 
