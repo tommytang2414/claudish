@@ -23,6 +23,15 @@ and 17,916 unrelated dependency entries. Keep its rollback under
 `C:/Users/User/AppData/Local/Temp/fix02-clh06/rollback`. Receipt:
 `C:/Users/User/docs/security-remediation/20261206-critical-high/claudish-shell-quote-high-cutover-v1.json`.
 
+The linked Windows CLI now bundles Hono 4.13.23 and MCP SDK 1.32.0.
+Express resolves path-to-regexp 8.4.0. Frozen install, local route handling,
+in-memory MCP handshake and offline launchers passed. The existing Node
+adapter versions remain bound. The macOS bridge source pins Forge 1.4.4
+and its synthetic certificate passed on Windows. The existing bridge
+bundle was preserved. See `claudish-hono-sdk-forge-cutover-v1.json` in the
+6 December remediation evidence, with rollback at
+`C:/Users/User/AppData/Local/Temp/fix02-claudish-server-06/rollback`.
+
 ## Prior baseline
 
 - Pushed pre-revival state to `backup/pre-revival-20260718` at `0823846`.
