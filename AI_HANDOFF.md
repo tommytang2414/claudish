@@ -32,6 +32,11 @@ bundle was preserved. See `claudish-hono-sdk-forge-cutover-v1.json` in the
 6 December remediation evidence, with rollback at
 `C:/Users/User/AppData/Local/Temp/fix02-claudish-server-06/rollback`.
 
+A second frozen lock cutover adopted both Brace Expansion, Picomatch and
+WebSocket majors and JS YAML 3.15.2. Local parser checks and the actual
+Windows React DevTools ws 7 link passed. The existing bridge bundle still
+embeds old ws 8. Receipt `claudish-leaf-dependencies-cutover-v1.json`.
+
 ## Prior baseline
 
 - Pushed pre-revival state to `backup/pre-revival-20260718` at `0823846`.
