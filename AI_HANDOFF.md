@@ -37,6 +37,12 @@ WebSocket majors and JS YAML 3.15.2. Local parser checks and the actual
 Windows React DevTools ws 7 link passed. The existing bridge bundle still
 embeds old ws 8. Receipt `claudish-leaf-dependencies-cutover-v1.json`.
 
+The linked Windows CLI and SDK now resolve Hono Node adapter 2.1.11.
+Node 24 passed request, in-memory MCP, rebuilt bundle and offline launcher
+checks. CLI and root manifests declare Node 20+ as the adapter requires.
+The separate bridge package still resolves 1.19.6 and its bundle is
+byte-identical. Evidence and rollback: `claudish-node-adapter-cutover-v1.json`.
+
 ## Prior baseline
 
 - Pushed pre-revival state to `backup/pre-revival-20260718` at `0823846`.
