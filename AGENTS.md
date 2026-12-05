@@ -30,6 +30,11 @@ Read `CLAUDE.md` and `AI_HANDOFF.md` before changing this fork. Follow `C:\Users
 
 ## Changelog
 
+### 2026-12-06 — Patch Fast URI and Undici in the Windows CLI
+
+- Pin Fast URI 3.1.7 for the SDK/Ajv path and raise the direct Undici floor to 7.30.1. The CLI build embeds Fast URI and resolves Undici at runtime.
+- Verified both real import paths, rebuilt the CLI, and passed offline launcher checks. Preserve the original affected stores, junctions, manifests and bundle for rollback. Receipt: `C:/Users/User/docs/security-remediation/20261206-critical-high/claudish-fast-uri-undici-cutover-v1.json`.
+
 ### 2026-12-06 — Apply shell-quote 1.9.0 to the linked Windows CLI
 
 - Adopt shell-quote 1.9.0 from the integrity-pinned registry artifact and verify the existing React DevTools resolution. The active CLI imports its OpenTUI dependency externally. Preserve the existing bundle and launcher.
