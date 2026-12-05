@@ -30,6 +30,11 @@ Read `CLAUDE.md` and `AI_HANDOFF.md` before changing this fork. Follow `C:\Users
 
 ## Changelog
 
+### 2026-12-06 — Apply shell-quote 1.9.0 to the linked Windows CLI
+
+- Adopt shell-quote 1.9.0 from the integrity-pinned registry artifact and verify the existing React DevTools resolution. The active CLI imports its OpenTUI dependency externally. Preserve the existing bundle and launcher.
+- Verify the linked version/help and ordinary quoting, retain the 1.8.4 store and original junctions for rollback, and preserve all unrelated dependency files. Evidence: `C:/Users/User/docs/security-remediation/20261206-critical-high/claudish-shell-quote-high-cutover-v1.json`.
+
 ### 2026-12-03 — Adopt the dependency patch in the Windows launcher
 
 - Activated `3b703ba` in the linked checkout. Frozen Bun install with lifecycle scripts disabled and CLI-only build produced the active bundle. Verified Express resolves proxy-addr 2.0.8 and React DevTools resolves shell-quote 1.8.4.

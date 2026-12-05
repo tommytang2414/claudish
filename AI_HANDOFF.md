@@ -2,12 +2,12 @@
 
 ## Current state
 
-- Branch / functional commit: `main` / `3b703ba`.
+- Branch `main`. The 6 December change extends the `3b703ba` dependency cutover. See Git HEAD for the current revision.
 - Last agent: Codex
-- Updated: 2026-12-03 HKT
+- Updated: 2026-12-06 HKT
 
 The existing Windows npm junction points to the active patched CLI. Express
-resolves proxy-addr 2.0.8 and React DevTools resolves shell-quote 1.8.4.
+resolves proxy-addr 2.0.8 and React DevTools resolves shell-quote 1.9.0.
 The linked bundle SHA-256 is
 `0a75e1d850948c460489239034f9cc9bd4e62af946aa7fc72f57b0d522eda36a`.
 Offline launcher `--version` and `--help` passed. The 80 prior tests were
@@ -17,19 +17,22 @@ The verified original trees for rollback are under
 The cutover receipt and rollback instructions are in
 `C:/Users/User/docs/security-remediation/20261202-critical/claudish-runtime-cutover-v2.json`.
 
+The latest one-package cutover preserved the bundle and 17,916 unrelated
+dependency entries. Keep its separate rollback under
+`C:/Users/User/AppData/Local/Temp/fix02-clh06/rollback`. Receipt:
+`C:/Users/User/docs/security-remediation/20261206-critical-high/claudish-shell-quote-high-cutover-v1.json`.
+
 ## Prior baseline
 
 - Pushed pre-revival state to `backup/pre-revival-20260718` at `0823846`.
 - Merged upstream v7.15.0 into `main`, excluding upstream `.claude/settings.json` because it auto-enabled plugins.
 - Fixed Windows Claude/Bun launch paths, cross-platform builds, Anthropic SSE CRLF parsing, and 429 retry storms.
-- Installed the patched local v7.15.0 package globally; daily launchers default to `mm@MiniMax-M3`.
 
 ## Verification
 
 - `bun run typecheck`: pass (active CLI).
 - `bun run build`: pass (CLI and macOS bridge bundles on Windows).
 - Targeted Anthropic/MiniMax/error tests: 80 pass, 0 fail.
-- Daily launcher multi-word prompt `Reply with exactly OK`: returned `OK`.
 
 ## Decisions / constraints
 
@@ -41,4 +44,4 @@ The cutover receipt and rollback instructions are in
 
 ## Next handoff
 
-- Preserve the rollback trees. SEC-03 has the scoped receipt for the two AVM cases. Normal daily use can resume.
+- Preserve both rollback trees. Normal daily use can resume. Track other High cases through SEC-03-T007.
